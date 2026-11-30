@@ -16,7 +16,7 @@ async function conectarBanco() {
   console.log('Conectado ao MongoDB');
 }
 
-// 1.5.a - Create: cadastrar um novo post no banco de dados
+//cadastrar um novo post no banco de dados
 async function criarPost(postData) {
   return postsCollection.insertOne({
     titulo: postData.titulo,
@@ -26,7 +26,7 @@ async function criarPost(postData) {
   });
 }
 
-// 1.5.b - Read: buscar todos os posts no banco de dados
+// Read: buscar todos os posts no banco de dados
 async function buscarPosts() {
   return postsCollection.find({}).sort({ _id: -1 }).toArray();
 }
@@ -37,12 +37,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname));
 
-// 1.3.b - Rota '/' direcionando para Projetos
+// Rota '/' direcionando para Projetos
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'Project.html'));
 });
 
-// 1.3.c & 1.4.a - Rota '/blog' renderizando blog.ejs com posts do MongoDB
+//Rota '/blog' renderizando blog.ejs com posts do MongoDB
 app.get('/blog', async (req, res) => {
   try {
     const posts = await buscarPosts();
@@ -66,7 +66,7 @@ app.post('/cadastrar_post', async (req, res) => {
   }
 });
 
-// 1.3.a - Servidor na porta 80
+//Servidor na porta 80
 conectarBanco()
   .then(() => {
     app.listen(PORT, () => {
